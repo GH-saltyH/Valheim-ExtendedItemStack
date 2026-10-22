@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>disable</Nullable>
+    <AssemblyName>ExtendedItemStack</AssemblyName>
+    <RootNamespace>ExtendedItemStack</RootNamespace>
+    <Version>1.0.0</Version>
+    <Authors>saltyH</Authors>
+    <GenerateAssemblyInfo>true</GenerateAssemblyInfo>
+    <GameDir Condition="'$(GameDir)' == ''">$(VALHEIM_DIR)</GameDir>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="assembly_valheim"><HintPath>$(GameDir)/valheim_Data/Managed/assembly_valheim.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine.CoreModule"><HintPath>$(GameDir)/valheim_Data/Managed/UnityEngine.CoreModule.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="UnityEngine"><HintPath>$(GameDir)/valheim_Data/Managed/UnityEngine.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="BepInEx"><HintPath>$(GameDir)/BepInEx/core/BepInEx.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="0Harmony"><HintPath>$(GameDir)/BepInEx/core/0Harmony.dll</HintPath><Private>false</Private></Reference>
+    <Reference Include="Jotunn"><HintPath>$(GameDir)/BepInEx/plugins/Jotunn.dll</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+  <Target Name="ValidateGameDir" BeforeTargets="ResolveReferences" Condition="!Exists('$(GameDir)/valheim_Data/Managed/assembly_valheim.dll')">
+    <Error Text="Set GameDir (or VALHEIM_DIR) to your Valheim installation folder." />
+  </Target>
+</Project>
